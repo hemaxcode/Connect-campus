@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Campus Connect</title>
+ <!-- Bootstrap gives us ready-made styling -->
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+ rel="stylesheet">
+ <!-- Font Awesome gives us icons -->
+ <link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!-- Top navy bar -->
+ <nav class="navbar navbar-dark bg-primary">
+ <div class="container">
+ <span class="navbar-brand mb-0 h1">
+ <i class="fa-solid fa-graduation-cap"></i> Campus Connect
+ </span>
+ </div>
+ </nav>
+ <div class="container my-4">
+ <!-- The form where students create a post -->
+ <div class="card shadow-sm mb-4">
+ <div class="card-body">
+ <h5>Create a New Post</h5>
+ <form id="postForm">
+ <select id="postType" class="form-select mb-2">
+ <option value="Lost">Lost Item</option>
+ <option value="Found">Found Item</option>
+ <option value="Help">Help / Question</option>
+ </select>
+ <input type="text" id="postTitle" class="form-control mb-2"
+ placeholder="Title" required>
+ <textarea id="postDesc" class="form-control mb-2"
+ placeholder="Description" required></textarea>
+ <input type="text" id="postName" class="form-control mb-2"
+ placeholder="Your Name" required>
+ <button type="submit" class="btn btn-primary">Post</button>
+ </form>
+ </div>
+ </div>
+ <!-- Filter buttons -->
+ <button class="btn btn-outline-secondary filter-btn active"
+ data-filter="All">All</button>
+ <button class="btn btn-outline-danger filter-btn"
+ data-filter="Lost">Lost</button>
+ <button class="btn btn-outline-success filter-btn"
+ data-filter="Found">Found</button>
+ <button class="btn btn-outline-info filter-btn"
+ data-filter="Help">Help</button>
+ <!-- Posts will appear here -->
+ <div id="postsContainer" class="row g-3 mt-3"></div>
+ </div>
+ <script src="script.js"></script>
+</body>
+</html>
